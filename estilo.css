@@ -119,3 +119,5 @@ dialog[open]{animation:chega .5s var(--ease)}
 .js .sociais{animation:chega 1s var(--ease) .15s backwards}
 @media(max-width:800px){.sociais{top:78px;gap:0}.sociais a{font-size:18px;gap:12px;min-height:48px}.sociais svg{width:32px;height:32px}}
 @media(prefers-reduced-motion:reduce){.js .sociais{animation:none}}
+
+.feito{position:relative;margin-top:clamp(32px,4vw,56px);text-align:center;font-size:18px;color:#fff}.feito strong{font-weight:600}
