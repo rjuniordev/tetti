@@ -141,3 +141,6 @@ dialog[open]{animation:chega .5s var(--ease)}
 @media(max-width:800px){.agenda{grid-template-columns:1fr;padding-block:96px}.agenda h2{font-size:14vw}.dia{font-size:33vw}.agenda p:not(.dia){font-size:18px}.flyer{width:100%}}
 /* no topo, que acompanha a rolagem, fica so o icone do WhatsApp */
 .bt.so[data-contratar]{padding:0;background:var(--red)}.bt.so[data-contratar] i{width:52px;height:52px}.bt.so[data-contratar] svg{width:28px;height:28px}.bt.so[data-contratar]::before{background:#8f0b08}
+
+/* Galeria: as duas fotos novas abrem lado a lado, em metade da largura cada */
+@media(min-width:801px){.galeria ul{grid-template-columns:repeat(6,1fr)}.galeria li{grid-column:span 2}.galeria .largo{grid-column:span 4}.galeria .dupla{grid-column:span 3;aspect-ratio:1}.galeria .dupla img{object-position:50% 30%}}
