@@ -63,7 +63,7 @@ function mede(){W=document.documentElement.clientWidth;H=innerHeight;const mob=W
  const po=$('.portal'),pw=po.offsetWidth,py=po.offsetTop;
  const c=cenas.capa,cf=c.t+c.h-H,bio=topoDe($('.bio')),bh=$('.bio').offsetHeight,s=cenas.som,en=cenas.ensaio,ef=en.t+en.h-H,ca=topoDe($('.cabine')),co=topoDe($('.contato'));
  const rs=disco.offsetWidth*.187,dx=disco.offsetLeft+disco.offsetWidth/2,dy=disco.offsetTop+disco.offsetHeight/2;
- const capa=mob?[W*.56,py-pw*.88,W*.44]:[W*.5,py-pw*.1,pw*.27];
+ const capa=mob?[W*.56,py-tetti.offsetWidth*.533,Math.min(W*.44,tetti.offsetWidth*.32)]:[W*.5,py-pw*.1,pw*.27];
  const cheio=Math.hypot(W,H)*.56;
  paradas=calmo?[[0,...capa]]:[[0,...capa],[cf*.35,W/2,capa[1],capa[2]*1.15],[cf*.72,W/2,H/2,cheio],[cf*.95,W/2,H/2,cheio*1.05],[bio+bh*.1,mob?W*.85:W*.93,H*.12,mob?W*.3:H*.24]];
  if(!calmo){if(mob)paradas.push([s.t-H*.5,dx,dy+H*.5,rs],[s.t+dy+H*.1,dx,-H*.1,rs]);else paradas.push([s.t-H*.35,dx,dy+H*.35,rs],[s.t,dx,dy,rs],[s.t+s.h-H,dx,dy,rs]);

@@ -68,7 +68,7 @@ footer{background:var(--red);padding:80px var(--m) var(--m)}footer .nome{fill:va
 @media(max-width:800px){
 nav{display:none}.capa{height:270vh}
 .capa h1{top:84px;font-size:44px}.onde{top:auto;left:var(--m);right:auto;top:196px;width:9.5em;text-align:left;font-size:16px;line-height:1.4}
-.portal{--w:calc(100vw - 2*var(--m))}.tetti{width:165%;left:-26%;top:calc(var(--w)*-1.72)}
+.portal{--w:calc(100vw - 2*var(--m))}.tetti{--f:min(var(--w)*1.65,(100svh - var(--w)*.355 - 180px)*1.336);width:var(--f);left:calc(var(--w)*.565 - var(--f)/2);top:calc(var(--f)*-1.042)}
 .bio{grid-template-columns:1fr;padding:96px var(--m)}
 .som{height:auto}.som .palco{position:relative;height:auto;grid-template-columns:1fr;padding:80px var(--m)}.disco{width:86vw}
 .ensaio{height:260vh}.ensaio h2{top:88px;justify-content:center;gap:.25em;font-size:18vw}.poses{height:100svh;transform:translate(-50%,16%)}
@@ -77,3 +77,4 @@ nav{display:none}.capa{height:270vh}
 .contato{padding:110px var(--m) 80px}.contato li a{padding:16px;font-size:8.4vw}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}.js .sobe,.js .abre,.js footer path{opacity:1;transform:none!important;clip-path:none}.js .abre img{scale:1}.capa,.som,.ensaio{height:auto}.palco{position:relative}.frase{display:none}}
 .capa h1,.onde,.ensaio h2,.frase{z-index:3}
+@media(max-width:800px) and (max-height:720px){.onde{display:none}.capa h1{font-size:35px;top:78px}}
