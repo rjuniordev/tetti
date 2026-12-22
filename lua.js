@@ -66,12 +66,6 @@ if(luz.showModal){gal.forEach((e,i)=>$('button',e).addEventListener('click',()=>
  luz.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')abre(gn-1);if(e.key==='ArrowRight')abre(gn+1)});
  luz.addEventListener('touchstart',e=>{tx0=e.touches[0].clientX},{passive:true});luz.addEventListener('touchend',e=>{const v=e.changedTouches[0].clientX-tx0;if(Math.abs(v)>50)abre(gn+(v<0?1:-1))},{passive:true})}
 
-/* Contratar: o numero so aparece na janela */
-const jan=$('#contratar'),cop=$('[data-copiar]');
-if(jan.showModal){$$('[data-contratar]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();jan.showModal()}));
- $('.fecha',jan).addEventListener('click',()=>jan.close());jan.addEventListener('click',e=>{if(e.target===jan)jan.close()});
- cop.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(cop.dataset.copiar);cop.textContent='Número copiado'}catch{const r=document.createRange();r.selectNodeContents($('.numero'));getSelection().removeAllRanges();getSelection().addRange(r);cop.textContent='Número selecionado'}setTimeout(()=>cop.textContent='Copiar número',2500)})}
-
 /* Medidas e trajeto da lua: cada parada e [rolagem, x, y, raio] */
 let W,H,R=[],cenas={},faixas=[],paradas=[];const cab=$('header');
 const topoDe=e=>e.getBoundingClientRect().top+scrollY;
