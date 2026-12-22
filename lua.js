@@ -96,7 +96,7 @@ const pc=$('#petalas'),px=pc.getContext('2d');const pet=Array.from({length:inner
 const petalas=(t,dt,vel)=>{px.clearRect(0,0,W,H);for(const p of pet){p.y+=(dt*.035*p.v+vel*-.00012)*p.z;p.x+=dt*.018*Math.sin(t*.6+p.a)+dt*.012;if(p.y>1.05)p.y=-.05;if(p.y<-.06)p.y=1.04;if(p.x>1.05)p.x=-.05;
  px.save();px.translate(p.x*W,p.y*H);px.rotate(p.a+t*.5*p.v);const g=p.z*(W<800?.65:1);px.scale(g,g*(.35+.65*Math.abs(Math.sin(t*p.v+p.a))));px.fillStyle=p.z>.9?'#e3211b':'#8c0f0f';px.beginPath();px.moveTo(0,-8);px.bezierCurveTo(8,-6,7,5,0,8);px.bezierCurveTo(-7,5,-8,-6,0,-8);px.fill();px.restore()}};
 
-const nome=$('.capa .nome'),tetti=$('.tetti'),h1=$('h1'),onde=$('.onde'),frase=$('.frase'),fr=$$('span',frase),pinh=$('.pinheiro'),poses=$$('.poses img'),portais=$('.portais'),vinil=$('svg',disco);
+const nome=$('.capa .nome'),tetti=$('.tetti'),h1=$('.sociais'),onde=$('.onde'),frase=$('.frase'),fr=$$('span',frase),pinh=$('.pinheiro'),poses=$$('.poses img'),portais=$('.portais'),vinil=$('svg',disco);
 let y=scrollY,ant=scrollY,giro=2,ang=0,mx=0,my=0,sx=0,sy=0,ult=0;
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX/W-.5;my=e.clientY/H-.5}},{passive:true});
 function quadro(ms){const t=ms/1000,dt=Math.min(.05,t-ult||.016);ult=t;const alvo=scrollY,vel=alvo-y;y=Math.abs(vel)<.3?alvo:y+vel*(1-Math.exp(-dt*14));sx+=(mx-sx)*.06;sy+=(my-sy)*.06;
