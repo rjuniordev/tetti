@@ -132,3 +132,12 @@ dialog[open]{animation:chega .5s var(--ease)}
 @media(hover:hover){.bt[data-contratar]:hover::before{transform:none}.bt[data-contratar]:hover span{color:#fff}.bt[data-contratar]:hover svg{transform:scale(1.14)}}
 @media(max-width:800px){.bt.grande[data-contratar]{display:flex;padding-left:24px}}
 @media(prefers-reduced-motion:reduce){.bt[data-contratar] *,.bt[data-contratar]::before{transition:none}}
+
+/* Agenda */
+.agenda{display:grid;grid-template-columns:7fr 5fr;gap:clamp(32px,6vw,96px);align-items:center;padding:140px var(--m)}
+.agenda h2{font-size:clamp(44px,5.6vw,92px)}.dia{margin:20px 0 12px;font:400 clamp(110px,min(19vw,38svh),330px)/1 Anton,Impact,sans-serif;text-transform:uppercase;white-space:nowrap}
+.agenda h3{font-size:clamp(36px,4vw,64px);margin-bottom:20px}.agenda p:not(.dia){font-size:20px;margin-top:8px;max-width:30em}
+.flyer{justify-self:end;width:min(100%,82svh*.8)}.flyer video{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+@media(max-width:800px){.agenda{grid-template-columns:1fr;padding-block:96px}.agenda h2{font-size:14vw}.dia{font-size:33vw}.agenda p:not(.dia){font-size:18px}.flyer{width:100%}}
+/* no topo, que acompanha a rolagem, fica so o icone do WhatsApp */
+.bt.so[data-contratar]{padding:0;background:var(--red)}.bt.so[data-contratar] i{width:52px;height:52px}.bt.so[data-contratar] svg{width:28px;height:28px}.bt.so[data-contratar]::before{background:#8f0b08}

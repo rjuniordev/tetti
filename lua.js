@@ -43,7 +43,9 @@ $$('section').forEach(s=>$$('.sobe',s).forEach((e,i)=>e.style.setProperty('--i',
 const io=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');io.unobserve(e.target)}}),{threshold:.12});
 $$('.sobe,footer').forEach(e=>io.observe(e));
 /* a figura comeca recortada: observar o conteiner */
-const io2=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting)$('.abre',e.target).classList.add('v')}),{threshold:.15});io2.observe($('.bio'));
+const io2=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting)$('.abre',e.target).classList.add('v')}),{threshold:.15});io2.observe($('.bio'));io2.observe($('.agenda'));
+/* o flyer so toca enquanto aparece na tela */
+const fly=$('.flyer video');if(!calmo)new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting)fly.play().catch(()=>{});else fly.pause()}),{threshold:.2}).observe(fly);
 
 /* Sets */
 const sets=$$('.sets a'),disco=$('.disco'),player=$('.player');let tocando=false,atual=sets[0],w=null;sets[0].classList.add('on');
@@ -79,6 +81,7 @@ function mede(){W=document.documentElement.clientWidth;H=innerHeight;const mob=W
  const cheio=Math.hypot(W,H)*.56;
  paradas=calmo?[[0,...capa]]:[[0,...capa],[cf*.35,W/2,capa[1],capa[2]*1.15],[cf*.72,W/2,H/2,cheio],[cf*.95,W/2,H/2,cheio*1.05],[bio+bh*.1,mob?W*.85:W*.93,H*.12,mob?W*.3:H*.24]];
  if(!calmo){if(mob)paradas.push([s.t-H*.5,dx,dy+H*.5,rs],[s.t+dy+H*.1,dx,-H*.1,rs]);else paradas.push([s.t-H*.35,dx,dy+H*.35,rs],[s.t,dx,dy,rs],[s.t+s.h-H,dx,dy,rs]);
+ const ag=topoDe($('.agenda'));paradas.push([ag-H*.1,mob?W*.84:W*.4,mob?H*.2:H*.24,mob?W*.24:H*.2]);
  paradas.push([en.t,W/2,mob?H*.42:H*.44,mob?W*.46:H*.4],[ef,W/2,mob?H*.42:H*.42,mob?W*.62:H*.52],[ca+H*.1,W*.86,H*.16,mob?W*.18:H*.17],[topoDe($('.galeria'))-H*.05,mob?W*.8:W*.82,H*.2,mob?W*.2:H*.2],[co-H*.6,W*.75,H*1.3,H*.2],[co+H*.1,mob?W*.7:W*.76,mob?H*.66:H*.36,mob?W*.3:H*.27]);}
  paradas.sort((a,b)=>a[0]-b[0]);const dpr=Math.min(2,devicePixelRatio||1);pc.width=W*dpr;pc.height=H*dpr;px.setTransform(dpr,0,0,dpr,0,0)}
 const lua=y=>{const P=paradas;if(y<=P[0][0])return P[0].slice(1);for(let i=1;i<P.length;i++)if(y<P[i][0]){const a=P[i-1],b=P[i],l=(y-a[0])/(b[0]-a[0]);
