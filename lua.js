@@ -54,12 +54,18 @@ const toca=a=>{atual=a;sets.forEach(x=>x.classList.toggle('on',x===a));
 sets.forEach(a=>a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();toca(a)}));
 disco.addEventListener('click',()=>w?w.toggle():toca(atual));
 
+/* Contratar: o numero so aparece na janela */
+const jan=$('#contratar'),cop=$('[data-copiar]');
+if(jan.showModal){$$('[data-contratar]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();jan.showModal()}));
+ $('.fecha',jan).addEventListener('click',()=>jan.close());jan.addEventListener('click',e=>{if(e.target===jan)jan.close()});
+ cop.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(cop.dataset.copiar);cop.textContent='Número copiado'}catch{const r=document.createRange();r.selectNodeContents($('.numero'));getSelection().removeAllRanges();getSelection().addRange(r);cop.textContent='Número selecionado'}setTimeout(()=>cop.textContent='Copiar número',2500)})}
+
 /* Medidas e trajeto da lua: cada parada e [rolagem, x, y, raio] */
 let W,H,R=[],cenas={},faixas=[],paradas=[];const cab=$('header');
 const topoDe=e=>e.getBoundingClientRect().top+scrollY;
 function mede(){W=document.documentElement.clientWidth;H=innerHeight;const mob=W<=800;
  $$('[data-cena]').forEach(e=>cenas[e.dataset.cena]={t:topoDe(e),h:e.offsetHeight});
- faixas=$$('.faixa').map(e=>({e,d:+e.dataset.dir,t:topoDe(e),h:e.offsetHeight,sobra:e.scrollWidth-W}));
+ faixas=$$('.faixa').map(e=>({e,d:mob?+e.dataset.dir:-1,t:topoDe(e),h:e.offsetHeight,sobra:(mob?e.scrollWidth:e.parentNode.offsetWidth)-W}));
  const po=$('.portal'),pw=po.offsetWidth,py=po.offsetTop;
  const c=cenas.capa,cf=c.t+c.h-H,bio=topoDe($('.bio')),bh=$('.bio').offsetHeight,s=cenas.som,en=cenas.ensaio,ef=en.t+en.h-H,ca=topoDe($('.cabine')),co=topoDe($('.contato'));
  const rs=disco.offsetWidth*.187,dx=disco.offsetLeft+disco.offsetWidth/2,dy=disco.offsetTop+disco.offsetHeight/2;
@@ -67,7 +73,7 @@ function mede(){W=document.documentElement.clientWidth;H=innerHeight;const mob=W
  const cheio=Math.hypot(W,H)*.56;
  paradas=calmo?[[0,...capa]]:[[0,...capa],[cf*.35,W/2,capa[1],capa[2]*1.15],[cf*.72,W/2,H/2,cheio],[cf*.95,W/2,H/2,cheio*1.05],[bio+bh*.1,mob?W*.85:W*.93,H*.12,mob?W*.3:H*.24]];
  if(!calmo){if(mob)paradas.push([s.t-H*.5,dx,dy+H*.5,rs],[s.t+dy+H*.1,dx,-H*.1,rs]);else paradas.push([s.t-H*.35,dx,dy+H*.35,rs],[s.t,dx,dy,rs],[s.t+s.h-H,dx,dy,rs]);
- paradas.push([en.t,W/2,mob?H*.42:H*.44,mob?W*.46:H*.4],[ef,W/2,mob?H*.42:H*.42,mob?W*.62:H*.52],[ca+H*.1,W*.86,H*.16,mob?W*.18:H*.17],[co-H*.6,W*.75,H*1.3,H*.2],[co+H*.1,mob?W*.7:W*.76,mob?H*.17:H*.27,mob?W*.24:H*.24]);}
+ paradas.push([en.t,W/2,mob?H*.42:H*.44,mob?W*.46:H*.4],[ef,W/2,mob?H*.42:H*.42,mob?W*.62:H*.52],[ca+H*.1,W*.86,H*.16,mob?W*.18:H*.17],[co-H*.6,W*.75,H*1.3,H*.2],[co+H*.1,mob?W*.7:W*.76,mob?H*.66:H*.36,mob?W*.3:H*.27]);}
  paradas.sort((a,b)=>a[0]-b[0]);const dpr=Math.min(2,devicePixelRatio||1);pc.width=W*dpr;pc.height=H*dpr;px.setTransform(dpr,0,0,dpr,0,0)}
 const lua=y=>{const P=paradas;if(y<=P[0][0])return P[0].slice(1);for(let i=1;i<P.length;i++)if(y<P[i][0]){const a=P[i-1],b=P[i],l=(y-a[0])/(b[0]-a[0]);
  /* no trecho em que o vinil rola junto, o trajeto precisa ser linear */

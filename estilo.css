@@ -78,3 +78,18 @@ nav{display:none}.capa{height:270vh}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}.js .sobe,.js .abre,.js footer path{opacity:1;transform:none!important;clip-path:none}.js .abre img{scale:1}.capa,.som,.ensaio{height:auto}.palco{position:relative}.frase{display:none}}
 .capa h1,.onde,.ensaio h2,.frase{z-index:3}
 @media(max-width:800px) and (max-height:720px){.onde{display:none}.capa h1{font-size:35px;top:78px}}
+@media(min-width:801px){.faixas{display:flex;gap:12px;width:max-content}.faixa{flex:none;margin:0}.faixa img{height:max(66svh,34vw)}}
+
+.contato{display:grid;align-content:space-between;gap:48px;padding:12svh var(--m) var(--m)}
+.contato h2{margin:0;max-width:4.6em;font-size:clamp(60px,min(10vw,17svh),168px);line-height:1.08}.chamada p{max-width:25em;margin:20px 0 36px;font-size:20px}
+.grande{display:inline-block;font-size:20px;padding:22px 56px}
+.contato ul{width:100%;grid-template-columns:repeat(3,1fr);gap:12px}
+.contato li a,.contato li a:hover{padding:24px 28px}.contato li a{font-size:clamp(24px,2.3vw,36px);height:100%}.contato li span{display:block;font:400 16px/1.5 Poppins,sans-serif;margin-bottom:6px}
+.bt{border:0;font-family:inherit;line-height:1.5;cursor:pointer}
+dialog{position:fixed;inset:0;margin:auto;width:min(620px,100vw - 32px);height:fit-content;border:0;background:var(--deep);color:var(--ink);padding:48px}
+dialog::backdrop{background:rgba(7,2,3,.84)}dialog h2{font-size:clamp(34px,5vw,52px);padding-right:44px}dialog p{margin-top:8px}
+dialog[open]{animation:chega .5s var(--ease)}
+.numero{display:block;margin:26px 0;font:400 clamp(42px,11vw,78px)/1.15 Anton,Impact,sans-serif;text-decoration:none;white-space:nowrap}
+.acoes{display:grid;grid-template-columns:1fr 1fr;gap:12px}.acoes .bt{text-align:center;padding:18px 12px}.claro-bt{background:var(--ink);color:var(--bg)}.claro-bt:hover{background:var(--red);color:#fff}
+.fecha{position:absolute;top:14px;right:14px;width:48px;height:48px;display:grid;place-items:center;background:none;border:0;color:inherit;cursor:pointer}.fecha:hover{background:var(--red)}
+@media(max-width:800px){.contato{padding:110px var(--m) var(--m);gap:300px}.contato h2{font-size:21vw}.chamada p{font-size:18px}.contato ul{grid-template-columns:1fr;gap:8px}.contato li a,.contato li a:hover{padding:16px 20px;font-size:26px}.grande{display:block;text-align:center}dialog{padding:36px 20px 20px}}
