@@ -121,3 +121,14 @@ dialog[open]{animation:chega .5s var(--ease)}
 @media(prefers-reduced-motion:reduce){.js .sociais{animation:none}}
 
 .feito{position:relative;margin-top:clamp(32px,4vw,56px);text-align:center;font-size:18px;color:#fff}.feito strong{font-weight:600}
+
+/* Botao Contratar: claro, com o WhatsApp num bloco vermelho que preenche no hover */
+.bt[data-contratar]{position:relative;isolation:isolate;overflow:clip;display:inline-flex;align-items:center;justify-content:space-between;gap:18px;padding:5px 5px 5px 20px;background:var(--ink);color:var(--bg)}
+.bt[data-contratar] i{display:grid;place-items:center;width:40px;height:40px;background:var(--red);color:#fff}.bt[data-contratar] svg{width:22px;height:22px;transition:transform .35s var(--ease)}
+.bt[data-contratar]::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--red);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+.bt[data-contratar] span{transition:color .25s}
+.bt[data-contratar]:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.bt.grande[data-contratar]{gap:56px;padding:8px 8px 8px 32px;font-size:22px}.grande[data-contratar] i{width:64px;height:64px}.grande[data-contratar] svg{width:34px;height:34px}
+@media(hover:hover){.bt[data-contratar]:hover::before{transform:none}.bt[data-contratar]:hover span{color:#fff}.bt[data-contratar]:hover svg{transform:scale(1.14)}}
+@media(max-width:800px){.bt.grande[data-contratar]{display:flex;padding-left:24px}}
+@media(prefers-reduced-motion:reduce){.bt[data-contratar] *,.bt[data-contratar]::before{transition:none}}
