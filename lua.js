@@ -54,6 +54,18 @@ const toca=a=>{atual=a;sets.forEach(x=>x.classList.toggle('on',x===a));
 sets.forEach(a=>a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();toca(a)}));
 disco.addEventListener('click',()=>w?w.toggle():toca(atual));
 
+/* Galeria: abre item a item e amplia ao toque */
+/* o item comeca recortado, entao quem e observado e a imagem dentro dele, pela posicao */
+const gal=$$('.galeria li'),luz=$('#luz'),gi=$('img',luz);let gn=0,tx0=0;
+gal.forEach((e,i)=>e.style.setProperty('--i',i%3));
+const revela=()=>{for(const e of gal)if(!e.classList.contains('v')&&e.getBoundingClientRect().top<innerHeight*.9)e.classList.add('v')};
+addEventListener('scroll',revela,{passive:true});addEventListener('resize',revela);revela();
+const abre=n=>{gn=(n+gal.length)%gal.length;const o=$('img',gal[gn]);gi.src=o.src;gi.alt=o.alt;if(!calmo&&gi.animate)gi.animate([{opacity:0,transform:'scale(.96)'},{opacity:1,transform:'none'}],{duration:350,easing:'cubic-bezier(.2,.8,.2,1)'})};
+if(luz.showModal){gal.forEach((e,i)=>$('button',e).addEventListener('click',()=>{luz.showModal();abre(i)}));
+ $('.ant').addEventListener('click',()=>abre(gn-1));$('.prox').addEventListener('click',()=>abre(gn+1));$('.fecha',luz).addEventListener('click',()=>luz.close());
+ luz.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')abre(gn-1);if(e.key==='ArrowRight')abre(gn+1)});
+ luz.addEventListener('touchstart',e=>{tx0=e.touches[0].clientX},{passive:true});luz.addEventListener('touchend',e=>{const v=e.changedTouches[0].clientX-tx0;if(Math.abs(v)>50)abre(gn+(v<0?1:-1))},{passive:true})}
+
 /* Contratar: o numero so aparece na janela */
 const jan=$('#contratar'),cop=$('[data-copiar]');
 if(jan.showModal){$$('[data-contratar]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();jan.showModal()}));
@@ -73,7 +85,7 @@ function mede(){W=document.documentElement.clientWidth;H=innerHeight;const mob=W
  const cheio=Math.hypot(W,H)*.56;
  paradas=calmo?[[0,...capa]]:[[0,...capa],[cf*.35,W/2,capa[1],capa[2]*1.15],[cf*.72,W/2,H/2,cheio],[cf*.95,W/2,H/2,cheio*1.05],[bio+bh*.1,mob?W*.85:W*.93,H*.12,mob?W*.3:H*.24]];
  if(!calmo){if(mob)paradas.push([s.t-H*.5,dx,dy+H*.5,rs],[s.t+dy+H*.1,dx,-H*.1,rs]);else paradas.push([s.t-H*.35,dx,dy+H*.35,rs],[s.t,dx,dy,rs],[s.t+s.h-H,dx,dy,rs]);
- paradas.push([en.t,W/2,mob?H*.42:H*.44,mob?W*.46:H*.4],[ef,W/2,mob?H*.42:H*.42,mob?W*.62:H*.52],[ca+H*.1,W*.86,H*.16,mob?W*.18:H*.17],[co-H*.6,W*.75,H*1.3,H*.2],[co+H*.1,mob?W*.7:W*.76,mob?H*.66:H*.36,mob?W*.3:H*.27]);}
+ paradas.push([en.t,W/2,mob?H*.42:H*.44,mob?W*.46:H*.4],[ef,W/2,mob?H*.42:H*.42,mob?W*.62:H*.52],[ca+H*.1,W*.86,H*.16,mob?W*.18:H*.17],[topoDe($('.galeria'))-H*.05,mob?W*.8:W*.82,H*.2,mob?W*.2:H*.2],[co-H*.6,W*.75,H*1.3,H*.2],[co+H*.1,mob?W*.7:W*.76,mob?H*.66:H*.36,mob?W*.3:H*.27]);}
  paradas.sort((a,b)=>a[0]-b[0]);const dpr=Math.min(2,devicePixelRatio||1);pc.width=W*dpr;pc.height=H*dpr;px.setTransform(dpr,0,0,dpr,0,0)}
 const lua=y=>{const P=paradas;if(y<=P[0][0])return P[0].slice(1);for(let i=1;i<P.length;i++)if(y<P[i][0]){const a=P[i-1],b=P[i],l=(y-a[0])/(b[0]-a[0]);
  /* no trecho em que o vinil rola junto, o trajeto precisa ser linear */
